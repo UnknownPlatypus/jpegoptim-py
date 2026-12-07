@@ -1,0 +1,13 @@
+[tool.cibuildwheel]
+# The wheel bundles a prebuilt binary and runs on any Python,
+# so one build per platform is enough.
+build = "cp313-manylinux_x86_64 cp313-macosx_arm64 cp313-win_amd64"
+test-command = "jpegoptim --version"
+
+[tool.cibuildwheel.linux]
+# Tests run in this image, so its glibc must be at least the binary's.
+manylinux-x86_64-image = "manylinux_2_34"
+
+[tool.cibuildwheel.macos]
+# The binary's minimum macOS version, set by scripts/bump_jpegoptim.py.
+environment = { MACOSX_DEPLOYMENT_TARGET = "15.0" }
