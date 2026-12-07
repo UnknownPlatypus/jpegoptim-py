@@ -32,7 +32,7 @@ Sample `.pre-commit-config.yaml`:
     -   id: jpegoptim
 ```
 
-Lossy compression [is not idempotent](https://github.com/tjko/jpegoptim/issues/9). In that case, consider adding a 
+Lossy compression [is not idempotent](https://github.com/tjko/jpegoptim/issues/9). In that case, consider adding a
 threshold, otherwise you might block the commit for too long.
 
 Sample `.pre-commit-config.yaml` with lossy compression enabled:
@@ -47,5 +47,5 @@ Sample `.pre-commit-config.yaml` with lossy compression enabled:
 
 ### References
 
-This is an adaptation of [shellcheck-py](https://github.com/shellcheck-py/shellcheck-py) following the exact same strategy. 
+This is an adaptation of [shellcheck-py](https://github.com/shellcheck-py/shellcheck-py) following the exact same strategy.
 This aims at making it easier to use as a pre-commit hook.

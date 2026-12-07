@@ -4,8 +4,8 @@ import argparse
 import hashlib
 import re
 import subprocess
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Sequence
 
 import urllib3
 
@@ -30,7 +30,8 @@ def _get_sha_dict(target_version: str) -> dict[str, str]:
 
 
 def _update_setup_py_file(
-    args: argparse.Namespace, sha_dict: dict[str, str] | None
+    args: argparse.Namespace,
+    sha_dict: dict[str, str] | None,
 ) -> str:
     with open(SETUP_PY_FILE_PATH) as f:
         content = f.read()
@@ -112,7 +113,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             "commit",
             "-m",
             f"Bump jpegoptim-py to v{next_jpegoptim_py_version}",
-        ]
+        ],
     )
     subprocess.call(["git", "tag", f"v{next_jpegoptim_py_version}"])
     return 0
