@@ -6,22 +6,22 @@ on:
     tags: '*'
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   main-windows:
-    uses: asottile/workflows/.github/workflows/tox.yml@v1.8.1
+    uses: asottile/workflows/.github/workflows/tox.yml@8b78216f7c6bf2b1e2f4babad2d74267773089ee # v1.12.0
     with:
-      env: '["py"]'
+      env: '["py311"]'
       os: windows-latest
-      wheel-tags: true
   main-macos:
-    uses: asottile/workflows/.github/workflows/tox.yml@v1.8.1
+    uses: asottile/workflows/.github/workflows/tox.yml@8b78216f7c6bf2b1e2f4babad2d74267773089ee # v1.12.0
     with:
-      env: '["py"]'
+      env: '["py311"]'
       os: macos-latest
-      wheel-tags: true
   main-linux:
-    uses: asottile/workflows/.github/workflows/tox.yml@v1.8.1
+    uses: asottile/workflows/.github/workflows/tox.yml@8b78216f7c6bf2b1e2f4babad2d74267773089ee # v1.12.0
     with:
-      env: '["py"]'
+      env: '["py311"]'
       os: ubuntu-latest
-      wheel-tags: true
