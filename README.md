@@ -1,4 +1,4 @@
-[![build status](https://github.com/UnknownPlatypus/jpegoptim-py/actions/workflows/main.yml/badge.svg)](https://github.com/UnknownPlatypus/jpegoptim-py/actions/workflows/main.yml)
+[![build status](https://github.com/UnknownPlatypus/jpegoptim-py/actions/workflows/release.yml/badge.svg)](https://github.com/UnknownPlatypus/jpegoptim-py/actions/workflows/release.yml)
 <!-- [![pre-commit.ci status](https://results.pre-commit.ci/badge/github/shellcheck-py/shellcheck-py/main.svg)](https://results.pre-commit.ci/latest/github/shellcheck-py/shellcheck-py/main) -->
 
 # jpegoptim-py

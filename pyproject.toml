@@ -1,7 +1,7 @@
 [tool.cibuildwheel]
 # The wheel bundles a prebuilt binary and runs on any Python,
-# so one build per platform is enough.
-build = "cp313-manylinux_x86_64 cp313-macosx_arm64 cp313-win_amd64"
+# so one build per platform, on the oldest supported Python, is enough.
+build = "cp311-manylinux_x86_64 cp311-macosx_arm64 cp311-win_amd64"
 test-command = "jpegoptim --version"
 
 [tool.cibuildwheel.linux]
@@ -9,5 +9,6 @@ test-command = "jpegoptim --version"
 manylinux-x86_64-image = "manylinux_2_34"
 
 [tool.cibuildwheel.macos]
-# The binary's minimum macOS version, set by scripts/bump_jpegoptim.py.
-environment = { MACOSX_DEPLOYMENT_TARGET = "15.0" }
+# Without the deployment target cibuildwheel sets,
+# delocate tags the wheel with the binary's own minimum macOS.
+repair-wheel-command = "env -u MACOSX_DEPLOYMENT_TARGET delocate-wheel --require-archs {delocate_archs} -w {dest_dir} -v {wheel}"
