@@ -13,6 +13,7 @@ permissions:
 jobs:
   wheels:
     name: wheel / ${{ matrix.os }}
+    if: github.event_name != 'push' || github.ref_type == 'tag' || !startsWith(github.event.head_commit.message, 'Bump to ')
     strategy:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
@@ -28,6 +29,7 @@ jobs:
         path: wheelhouse/*.whl
 
   sdist:
+    if: github.event_name != 'push' || github.ref_type == 'tag' || !startsWith(github.event.head_commit.message, 'Bump to ')
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
